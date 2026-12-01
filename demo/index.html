@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>وظائف تلقائي — ديمو القالب</title>
+<meta name="description" content="قالب بلوجر عربي للوظائف: الوظائف تتحدث تلقائيًا من مصدر JSON، مع لوحة تحكم كاملة. صفحة تجريبية."/>
+<link rel="stylesheet" href="../assets/app.css"/>
+<style>
+  .wz-demo-bar{background:linear-gradient(135deg,var(--wz-accent),var(--wz-accent-2));color:#fff;font-size:12.5px;padding:8px 0}
+  .wz-demo-bar .wz-wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .wz-demo-bar a{color:#fff;text-decoration:underline;font-weight:700}
+  .wz-nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 4px}
+  .wz-nav a{font-size:12.5px;border:1px solid var(--wz-line);background:var(--wz-card);border-radius:999px;padding:6px 12px}
+</style>
+</head>
+<body>
+
+<div class="wz-demo-bar">
+  <div class="wz-wrap">
+    <span>دي صفحة تجريبية للقالب، ببيانات وظائف نموذجية.</span>
+    <a href="https://github.com/volex960/auto-jobs-blogger">المستودع على GitHub</a>
+    <a href="https://github.com/volex960/auto-jobs-blogger/blob/main/INSTALL-ar.md">خطوات التركيب</a>
+  </div>
+</div>
+
+<header class="wz-header">
+  <div class="wz-wrap wz-header-in">
+    <a class="wz-brand" href="#/">
+      <span class="wz-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A2 2 0 0 1 10.5 3.5h3a2 2 0 0 1 2 2V7"/></svg>
+      </span>
+      <span class="wz-brand-txt">
+        <span class="wz-brand-name" data-wz="siteName">وظائف تلقائي</span>
+        <span class="wz-brand-sub" data-wz="tagline">وظائف محدَّثة تلقائيًا</span>
+      </span>
+    </a>
+    <div class="wz-header-actions">
+      <button class="wz-icon-btn" id="wz-theme-toggle" title="الوضع الليلي" aria-label="الوضع الليلي"></button>
+      <a class="wz-icon-btn" href="#/dashboard" title="لوحة التحكم" aria-label="لوحة التحكم">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M4.5 12a7.5 7.5 0 0 1 .2-1.7l-1.9-1.4 2-3.4 2.2.9A7.5 7.5 0 0 1 9 5.2L9.4 3h5.2l.4 2.2a7.5 7.5 0 0 1 2 .9l2.2-.9 2 3.4-1.9 1.4a7.5 7.5 0 0 1 0 3.4l1.9 1.4-2 3.4-2.2-.9a7.5 7.5 0 0 1-2 .9l-.4 2.2H9.4L9 18.8a7.5 7.5 0 0 1-2-.9l-2.2.9-2-3.4 1.9-1.4A7.5 7.5 0 0 1 4.5 12z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wz-wrap">
+
+  <div id="wz-home">
+    <section class="wz-hero">
+      <h1>وظائف بتتحدّث لوحدها، من غير ما تلمس حاجة</h1>
+      <p>القالب بيسحب الوظائف من خلاصة JSON كل ما تفتح الصفحة، ويحدّث نفسه تلقائيًا.</p>
+      <div class="wz-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="wz-search" type="search" placeholder="دوّر على وظيفة، شركة، أو مدينة…" aria-label="بحث"/>
+      </div>
+      <div class="wz-stats" id="wz-stats"></div>
+    </section>
+
+    <div class="wz-chips" id="wz-chips"></div>
+
+    <div class="wz-toolbar">
+      <span class="wz-count" id="wz-count">…</span>
+      <select id="wz-sort" aria-label="ترتيب">
+        <option value="new">الأحدث أولًا</option>
+        <option value="old">الأقدم أولًا</option>
+      </select>
+    </div>
+
+    <div class="wz-grid" id="wz-jobs"></div>
+    <div class="wz-loadmore" id="wz-loadmore"></div>
+
+    <div class="wz-nav">
+      <a href="#/dashboard">لوحة التحكم</a>
+      <a href="#/job/frontend-react">صفحة وظيفة (مثال)</a>
+    </div>
+  </div>
+
+  <div id="wz-detail" class="is-hidden"></div>
+
+  <div id="wz-dashboard" class="is-hidden"></div>
+
+</main>
+
+<footer class="wz-footer">
+  <div class="wz-wrap">
+    <p><b data-wz="siteName">وظائف تلقائي</b> — قالب بلوجر مفتوح المصدر (MIT).
+      <a href="https://github.com/volex960/auto-jobs-blogger">GitHub</a> ·
+      <a href="https://github.com/volex960/auto-jobs-blogger/blob/main/INSTALL-ar.md">التركيب</a>
+    </p>
+    <p>الوظائف هنا بيانات نموذجية للعرض. في موقعك بتتغير بمصادرك.</p>
+  </div>
+</footer>
+
+<script>
+window.WAZAEF_CONFIG = {
+  siteName: 'وظائف تلقائي',
+  tagline: 'وظائف محدَّثة تلقائيًا من كل المصادر',
+  sources: [
+    { name: 'ملف الوظائف (jobs.json)', url: 'jobs.json', enabled: true }
+  ],
+  categories: ['تطوير وبرمجة', 'تصميم', 'تسويق', 'مبيعات', 'دعم فني', 'محاسبة ومالية', 'كتابة ومحتوى', 'إدارة'],
+  accent: '#0f7b6c',
+  radius: 16,
+  perPage: 9,
+  refreshMinutes: 30,
+  sampleJobs: [
+    { id: 's1', title: 'مطوّر واجهات أمامية (React)', company: 'شركة نيل سوفت', location: 'القاهرة', type: 'دوام كامل', category: 'تطوير وبرمجة', salary: '18,000 ج.م', posted: '2026-12-01T10:00:00+02:00', description: 'شغل على لوحة تحكم ويب مع فريق المنتج.', url: 'https://example.com' },
+    { id: 's2', title: 'مصمم UI/UX', company: 'مينا ديزاين', location: 'عن بُعد', type: 'عن بُعد', category: 'تصميم', salary: '14,000 ج.م', posted: '2026-11-30T10:00:00+02:00', description: 'تصميم شاشات تطبيقات عربية.', url: 'https://example.com' },
+    { id: 's3', title: 'أخصائي تسويق رقمي', company: 'تك زون', location: 'الجيزة', type: 'دوام كامل', category: 'تسويق', salary: '11,000 ج.م', posted: '2026-11-29T10:00:00+02:00', description: 'إدارة حملات ميتا وجوجل.', url: 'https://example.com' }
+  ]
+};
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
