@@ -1,0 +1,14 @@
+{
+  "siteName": "وظائف تلقائي",
+  "tagline": "وظائف محدَّثة تلقائيًا من كل المصادر",
+  "sources": [
+    { "name": "ملف الوظائف الرئيسي", "url": "https://raw.githubusercontent.com/volex960/auto-jobs-blogger/main/demo/jobs.json", "enabled": true }
+  ],
+  "categories": ["تطوير وبرمجة", "تصميم", "تسويق", "مبيعات", "دعم فني", "محاسبة ومالية", "كتابة ومحتوى", "إدارة"],
+  "accent": "#0f7b6c",
+  "radius": 16,
+  "perPage": 9,
+  "currency": "ج.م",
+  "whatsapp": "",
+  "refreshMinutes": 30
+}
